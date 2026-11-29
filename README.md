@@ -26,16 +26,16 @@
 
 <div align="center">
 
+[![jjssh0208](http://mazassumnida.wtf/api/v2/generate_badge?boj=jjssh0208)](https://solved.ac/jjssh0208)
+
+
+
 <div align="center">
   <img src="./game.gif" width="100%" />
 </div>
 
 
-<img
-  src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=jjsh0208&theme=vue&animation=load"
-  width="100%"
-  alt="Profile Details"
-/>
+
 <div align="center">
   <a href="https://www.gitanimals.org/en_US?utm_medium=image&utm_source=jjsh0208&utm_content=farm">
     <img src="https://render.gitanimals.org/farms/jjsh0208" width="440" height="280"/>
