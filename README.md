@@ -18,7 +18,7 @@
 </tr>
 <tr>
 <td width="48"><img src="./assets/icon-speed.svg" width="48" height="48" alt="" /></td>
-<td><b>불필요하게 반복되는 작업을 줄입니다</b><br>티켓팅 프로젝트에서 공연마다 반복하던 DB 조회와 Redis 저장을 한 번에 처리하도록 바꿔, 리뷰 10만 건의 집계 시간을 3.8초에서 0.2초로 줄였습니다.</td>
+<td><b>불필요하게 반복되는 작업을 줄입니다</b><br>공연마다 반복하던 DB 조회와 Redis 저장을 한 번으로 묶어, 리뷰 10만 건 집계를 3.8초에서 0.2초로 줄였습니다.</td>
 </tr>
 <tr>
 <td width="48"><img src="./assets/icon-stock.svg" width="48" height="48" alt="" /></td>
