@@ -26,15 +26,6 @@
 </tr>
 </table>
 
-## Tech Stack
-
-<table>
-<tr><td nowrap><b>Backend</b></td><td>Java, Spring Boot, Spring AI, Spring Security, JPA, QueryDSL</td></tr>
-<tr><td nowrap><b>Database</b></td><td>MySQL, MariaDB, PostgreSQL, Redis</td></tr>
-<tr><td nowrap><b>Messaging</b></td><td>Kafka, RabbitMQ</td></tr>
-<tr><td nowrap><b>Infra</b></td><td>AWS (EC2, CloudFront, CodeDeploy), Nginx, Docker, GitHub Actions</td></tr>
-</table>
-
 ## Work Experience
 
 **㈜유비엔 AI솔루션개발팀**, 백엔드 개발 (계약직)<br>
