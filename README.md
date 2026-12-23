@@ -28,6 +28,8 @@
 </tr>
 </table>
 
+<br>
+
 ## Work Experience
 
 **㈜유비엔 AI솔루션개발팀**, 백엔드 개발 (계약직)<br>
@@ -49,6 +51,9 @@
 - **무중단 배포 자동화**<br>
   main 브랜치에 병합하면 GitHub Actions와 CodeDeploy가 테스트와 빌드를 거쳐 Blue/Green 방식으로 배포합니다. 새 버전에 문제가 있으면 직전 버전으로 되돌릴 수 있고, 이상이 생기면 CloudWatch 경보가 이메일로 옵니다.
 
+
+<br>
+
 ### AI 영농일지
 
 2026.07 - 2026.12<br>
@@ -67,6 +72,8 @@
 
 - **재배포 없는 모델 변경**<br>
   AI 모델이 코드에 고정돼 있어 바꿀 때마다 다시 배포해야 했습니다. 모델과 프롬프트 설정을 DB로 옮기고 사용자별로 모델을 지정할 수 있게 해, 여러 LLM을 함께 운영했습니다.
+
+<br>
 
 ## Projects
 
@@ -89,6 +96,8 @@
 - **결제 도메인 책임 분리**<br>
   결제 서비스가 마일리지와 쿠폰 차감까지 처리하고 있었습니다. 차감은 예매 도메인으로 옮기고, 결제 도메인은 결제만 하도록 정리했습니다. [분리한 이유 읽기](https://ddong-kka.tistory.com/36)
 
+<br>
+
 ### DeliverySquad 10 &nbsp;<a href="https://github.com/jjsh0208/b2b-service-platform"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-github-dark.svg" /><img src="./assets/link-github-light.svg" height="24" align="absmiddle" alt="DeliverySquad 10 GitHub 저장소" /></picture></a> <a href="https://github.com/DevSquad10/b2b-service-platform/wiki"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-wiki-dark.svg" /><img src="./assets/link-wiki-light.svg" height="24" align="absmiddle" alt="DeliverySquad 10 팀 위키" /></picture></a>
 
 2025.03<br>
@@ -104,6 +113,8 @@
 
 - **무한 재시도 방지**<br>
   배송 담당자가 없으면 배송 생성 요청이 끝없이 반복됐습니다. Redis에 재시도 횟수를 기록해 3번까지만 다시 시도하고, 그래도 안 되면 주문을 실패로 처리했습니다. [해결 과정 읽기](https://ddong-kka.tistory.com/27)
+
+<br>
 
 ## Education
 
