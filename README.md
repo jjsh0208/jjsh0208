@@ -77,7 +77,7 @@
 
 ## Projects
 
-### TakenSeat &nbsp;<a href="https://github.com/jjsh0208/TakenSeat"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-github-dark.svg" /><img src="./assets/link-github-light.svg" height="24" align="absmiddle" alt="TakenSeat GitHub 저장소" /></picture></a>
+### TakenSeat &nbsp;<a href="https://github.com/jjsh0208/TakenSeat"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-github-dark.svg" /><img src="./assets/link-github-light.svg" height="24" align="absmiddle" alt="TakenSeat GitHub 저장소" /></picture></a> <a href="https://github.com/toolatebro/TakenSeat/wiki"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-wiki-dark.svg" /><img src="./assets/link-wiki-light.svg" height="24" align="absmiddle" alt="TakenSeat 팀 위키" /></picture></a>
 
 2025.04 - 2025.05<br>
 뮤지컬과 콘서트 티켓팅 플랫폼입니다. 백엔드 개발자 5명이 함께 만들었고, 저는 결제와 리뷰 도메인을 개발하면서 인프라 설계와 CI/CD 구축도 맡았습니다.
