@@ -5,6 +5,8 @@
 기능을 만드는 일만큼 서비스를 안정적으로 운영하는 일에도 관심이 많습니다.<br>
 문제가 생기면 로그와 수치부터 확인하고, 해결한 과정은 [블로그](https://ddong-kka.tistory.com/)에 정리하고 있습니다.
 
+`Java` `Spring Boot` `Spring AI` `JPA` `MySQL` `Redis` `Kafka` `Docker` `AWS` `GitHub Actions`
+
 ## What I Do
 
 <table>
