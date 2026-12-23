@@ -1,106 +1,118 @@
 <img src="https://github.com/user-attachments/assets/b369071c-3d64-4f57-b8a6-773e9c576610" width="100%" alt="창밖에 눈이 내리는 개발자의 방 픽셀 아트" />
 
-# 백엔드 개발자 전승현
+# 전승현, Backend Developer
 
-개발부터 배포, 장애 대응까지 직접 맡아 온 백엔드 개발자입니다.<br>
-문제가 생기면 로그와 수치로 원인을 찾고, 해결 과정을 [기술 블로그](https://ddong-kka.tistory.com/)에 기록합니다.
+기능을 만드는 일만큼 서비스를 안정적으로 운영하는 일에도 관심이 많습니다.<br>
+문제가 생기면 로그와 수치부터 확인하고, 해결한 과정은 [블로그](https://ddong-kka.tistory.com/)에 정리하고 있습니다.
 
-<br>
+## What I Do
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/results-dark.svg" />
-  <img src="./assets/results-light.svg" width="100%" alt="개선 전후 비교. AI 채팅 모델 timeout 5.6%에서 0%, AI 모델 입력 컨텍스트 9.8만 자에서 1.9만 자, 리뷰 10만 건 집계 3.8초에서 0.2초, 일반 상품 처리 지연 234ms에서 7ms" />
-</picture>
+<table>
+<tr>
+<td width="48"><img src="./assets/icon-chatbot.svg" width="48" height="48" alt="" /></td>
+<td><b>AI 챗봇의 백엔드를 개발하고 운영합니다</b><br>AI 응답이 가끔 실패하던 원인을 네트워크 패킷까지 살펴 찾아냈고, timeout을 5.6%에서 0%로 줄였습니다.</td>
+</tr>
+<tr>
+<td width="48"><img src="./assets/icon-server.svg" width="48" height="48" alt="" /></td>
+<td><b>서버를 구축하고 배포를 자동화합니다</b><br>AWS 운영 환경을 혼자 구축했습니다. 코드를 병합하면 서비스 중단 없이 새 버전이 배포됩니다.</td>
+</tr>
+<tr>
+<td width="48"><img src="./assets/icon-speed.svg" width="48" height="48" alt="" /></td>
+<td><b>느린 작업을 빠르게 만듭니다</b><br>티켓팅 프로젝트에서 리뷰 10만 건을 집계하는 시간을 3.8초에서 0.2초로 줄였습니다.</td>
+</tr>
+<tr>
+<td width="48"><img src="./assets/icon-stock.svg" width="48" height="48" alt="" /></td>
+<td><b>주문이 몰려도 재고가 어긋나지 않게 합니다</b><br>물류 프로젝트에서 10,000건으로 부하 테스트를 했을 때 초과 판매가 한 건도 없었습니다.</td>
+</tr>
+</table>
 
-<br>
+## Tech Stack
 
-## 경력
+<table>
+<tr><td nowrap><b>Backend</b></td><td>Java, Spring Boot, Spring AI, Spring Security, JPA, QueryDSL</td></tr>
+<tr><td nowrap><b>Database</b></td><td>MySQL, MariaDB, PostgreSQL, Redis</td></tr>
+<tr><td nowrap><b>Messaging</b></td><td>Kafka, RabbitMQ</td></tr>
+<tr><td nowrap><b>Infra</b></td><td>AWS (EC2, CloudFront, CodeDeploy), Nginx, Docker, GitHub Actions</td></tr>
+</table>
+
+## Work Experience
 
 **㈜유비엔 AI솔루션개발팀**, 백엔드 개발 (계약직)<br>
 2026.07 - 2026.12
 
 ### 팜톡톡
 
-스마트팜 AI 챗봇 서비스입니다. 3명이 함께 개발했고, 저는 백엔드를 맡아 AWS 인프라 구축과 배포 자동화까지 단독으로 진행했습니다. (2026.08 - 2026.12)
+2026.08 - 2026.12<br>
+스마트팜 AI 챗봇 서비스입니다. 3명이 함께 개발했고, 저는 백엔드를 맡았습니다. AWS 인프라와 배포 환경은 혼자 구축했습니다.
 
 `Java 17` `Spring Boot 3.4` `Spring AI` `JPA` `MariaDB` `Nginx` `AWS` `GitHub Actions`
 
 - **채팅 모델 timeout 5.6% → 0%** (수정 후 818건 기준)<br>
-  유휴 상태 이후 첫 AI 요청이 간헐적으로 실패했습니다. tcpdump와 VPC Flow Logs로 만료된 TCP 커넥션이 재사용되는 것을 확인하고, AI 전용 커넥션 풀을 분리해 유휴 커넥션을 먼저 제거했습니다.
+  한동안 요청이 없다가 들어온 첫 AI 요청이 가끔 실패했습니다. tcpdump와 VPC Flow Logs를 분석해 보니 AWS에서 이미 만료된 TCP 커넥션을 다시 쓰고 있었습니다. AI 전용 커넥션 풀을 따로 두고, 만료되기 전에 유휴 커넥션을 먼저 정리하도록 바꿨습니다.
 
 - **모델 입력 컨텍스트 80% 감소** (9.8만 자 → 1.9만 자, QA 기준)<br>
-  모델이 무관한 Tool을 부르거나 같은 Tool을 반복 호출했습니다. 요청 의도별로 쓸 수 있는 Tool을 서버에서 제한하고, 동일한 호출은 기존 결과를 재사용했습니다.
+  모델이 요청과 상관없는 Tool을 부르거나 같은 Tool을 여러 번 호출해 입력이 커졌습니다. 요청 의도에 맞는 Tool만 쓸 수 있게 서버에서 제한하고, 같은 호출은 이전 결과를 재사용했습니다.
 
 - **무중단 배포 자동화**<br>
-  GitHub Actions와 CodeDeploy로 테스트, 빌드, Blue/Green 배포를 자동화했습니다. 문제가 생기면 직전 버전으로 롤백할 수 있고, CloudWatch 경보로 이상을 알립니다.
+  main 브랜치에 병합하면 GitHub Actions와 CodeDeploy가 테스트와 빌드를 거쳐 Blue/Green 방식으로 배포합니다. 새 버전에 문제가 있으면 직전 버전으로 되돌릴 수 있고, 이상이 생기면 CloudWatch 경보가 이메일로 옵니다.
 
 ### AI 영농일지
 
-음성과 텍스트를 AI로 정리해 영농일지로 저장하는 사내 공용 서버입니다. 프론트엔드 1명과 함께 개발했고, 백엔드 설계부터 운영까지 전담했습니다. (2026.07 - 2026.12)
+2026.07 - 2026.12<br>
+말이나 글로 입력한 내용을 AI가 영농일지로 정리해 주는 사내 공용 서버입니다. 프론트엔드 개발자 1명과 함께 만들었고, 백엔드는 설계부터 운영까지 전담했습니다.
 
 `Java 17` `Spring Boot 3.5` `Spring AI` `Spring Security` `JPA` `QueryDSL` `MariaDB`
 
 - **AI 호출이 실패해도 원문 보존**<br>
-  AI 호출을 트랜잭션에 묶으면 실패할 때 사용자 원문까지 롤백됩니다. 원문을 먼저 저장한 뒤 AI를 호출하고, 원문, 초안, 확정본을 단계별로 저장했습니다.
+  AI 호출을 DB 트랜잭션 안에 넣으면, 호출이 실패할 때 사용자가 입력한 원문까지 롤백됩니다. 그래서 원문을 먼저 저장한 다음 AI를 호출하고, AI 초안과 확정본도 단계별로 저장했습니다.
 
 - **월간 달력 API 호출 3~4회 → 1회**<br>
-  Window Function을 쓴 단일 쿼리로 통합했습니다. 목록의 이미지와 키워드는 일괄 조회해 N+1 문제도 해결했습니다.
+  달을 넘길 때마다 API를 3~4번 호출해 1초쯤 기다려야 했습니다. Window Function을 써서 쿼리 하나로 합치고, 목록의 이미지와 키워드도 한꺼번에 조회해 N+1 문제를 없앴습니다.
 
 - **서비스별 데이터 격리**<br>
-  여러 서비스가 연동해 사용자 ID가 겹칠 수 있었습니다. JWT 발급자와 사용자 ID를 함께 데이터 소유 기준으로 삼아, 자체 회원 테이블 없이 격리했습니다.
+  여러 서비스가 함께 쓰는 서버라 사용자 ID가 겹칠 수 있었습니다. JWT 발급자로 서비스를 구분하고 사용자 ID와 묶어 데이터의 주인을 판별했습니다. 회원 테이블을 따로 만들지 않고도 데이터를 나눌 수 있었습니다.
 
 - **재배포 없는 모델 변경**<br>
-  코드에 고정돼 있던 모델과 프롬프트 설정을 DB로 옮기고, 사용자별로 모델을 할당해 여러 LLM을 함께 운영했습니다.
+  AI 모델이 코드에 고정돼 있어 바꿀 때마다 다시 배포해야 했습니다. 모델과 프롬프트 설정을 DB로 옮기고 사용자별로 모델을 지정할 수 있게 해, 여러 LLM을 함께 운영했습니다.
 
-<br>
+## Projects
 
-## 프로젝트
+### TakenSeat &nbsp;<a href="https://github.com/jjsh0208/TakenSeat"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-github-dark.svg" /><img src="./assets/link-github-light.svg" height="24" align="absmiddle" alt="TakenSeat GitHub 저장소" /></picture></a>
 
-### [TakenSeat](https://github.com/jjsh0208/TakenSeat)
-
-뮤지컬과 콘서트 티켓팅 플랫폼입니다. 백엔드 5명 중 결제와 리뷰 도메인, 인프라 설계, CI/CD를 맡았습니다. (2025.04 - 2025.05)
+2025.04 - 2025.05<br>
+뮤지컬과 콘서트 티켓팅 플랫폼입니다. 백엔드 개발자 5명이 함께 만들었고, 저는 결제와 리뷰 도메인을 개발하면서 인프라 설계와 CI/CD 구축도 맡았습니다.
 
 `Java` `Spring Boot` `MySQL` `Redis` `Kafka` `TossPayments API` `Docker`
 
 - **리뷰 10만 건 집계 3.8초 → 0.2초**<br>
-  공연마다 반복하던 조회를 한 번의 일괄 조회로 바꾸고, Redis Pipeline으로 한꺼번에 저장했습니다. [개선 과정 읽기](https://ddong-kka.tistory.com/61)
+  공연마다 따로 보내던 쿼리를 일괄 조회 한 번으로 바꾸고, 결과는 Redis Pipeline으로 모아서 저장했습니다. [개선 과정 읽기](https://ddong-kka.tistory.com/61)
 
 - **DB 락 경합 완화**<br>
-  동시 요청을 Redis `INCR`로 처리하고, 5분 주기 Write-Back으로 DB에 반영했습니다.
+  동시 요청이 몰리면 DB 락 경합이 생겼습니다. Redis `INCR`로 먼저 처리하고, 5분마다 모아서 DB에 반영하는 Write-Back 방식으로 바꿨습니다.
 
 - **외부 결제 장애 격리**<br>
-  Kafka 비동기 이벤트와 Saga 패턴을 도입해 외부 결제 지연이 다른 기능으로 번지지 않게 했습니다.
+  TossPayments 응답이 늦어지면 전체 장애로 이어질 위험이 있었습니다. Kafka로 이벤트를 비동기 처리하고 Saga 패턴을 적용해, 결제 지연이 다른 기능으로 번지지 않게 했습니다.
 
 - **결제 도메인 책임 분리**<br>
-  마일리지와 쿠폰 차감을 예매 도메인으로 옮겨 결제 도메인은 결제만 처리하게 했습니다. [분리한 이유 읽기](https://ddong-kka.tistory.com/36)
+  결제 서비스가 마일리지와 쿠폰 차감까지 처리하고 있었습니다. 차감은 예매 도메인으로 옮기고, 결제 도메인은 결제만 하도록 정리했습니다. [분리한 이유 읽기](https://ddong-kka.tistory.com/36)
 
-### [DeliverySquad 10](https://github.com/jjsh0208/b2b-service-platform)
+### DeliverySquad 10 &nbsp;<a href="https://github.com/jjsh0208/b2b-service-platform"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-github-dark.svg" /><img src="./assets/link-github-light.svg" height="24" align="absmiddle" alt="DeliverySquad 10 GitHub 저장소" /></picture></a> <a href="https://github.com/DevSquad10/b2b-service-platform/wiki"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-wiki-dark.svg" /><img src="./assets/link-wiki-light.svg" height="24" align="absmiddle" alt="DeliverySquad 10 팀 위키" /></picture></a>
 
-물류 관리와 배송 플랫폼입니다. 백엔드 4명 중 주문, 상품, 업체 도메인을 맡았습니다. 설계 기록은 [팀 위키](https://github.com/DevSquad10/b2b-service-platform/wiki)에 있습니다. (2025.03)
+2025.03<br>
+물류 관리와 배송 플랫폼입니다. 백엔드 개발자 4명이 함께 만들었고, 저는 주문, 상품, 업체 도메인을 개발했습니다.
 
 `Java` `Spring Boot` `PostgreSQL` `Redis` `RabbitMQ`
 
 - **일반 상품 처리 지연 234ms → 7ms**<br>
-  이벤트 상품에 몰린 요청이 다른 상품의 구매까지 늦췄습니다. 상품 ID 기준으로 큐를 나누고 Redis 분산 락을 적용해 부하를 격리했습니다. [격리 과정 읽기](https://ddong-kka.tistory.com/83)
+  이벤트 상품에 주문이 몰리면 다른 상품의 구매까지 느려졌습니다. 상품 ID를 기준으로 큐를 나누고 Redis 분산 락을 적용해, 한 상품에 몰린 부하를 격리했습니다. [격리 과정 읽기](https://ddong-kka.tistory.com/83)
 
 - **재고 초과 판매 0건** (10,000건 부하 테스트 기준)<br>
-  Facade 패턴으로 분산 락 해제와 DB 커밋의 생명주기를 분리했습니다.
+  분산 락이 풀리는 시점과 DB 커밋 시점이 어긋나면 재고보다 많이 팔릴 수 있었습니다. Facade 패턴으로 둘의 생명주기를 분리해 막았습니다.
 
 - **무한 재시도 방지**<br>
-  배송 생성 재시도를 Redis로 세어 3회로 제한하고, 그래도 실패하면 주문을 실패 처리했습니다. [해결 과정 읽기](https://ddong-kka.tistory.com/27)
+  배송 담당자가 없으면 배송 생성 요청이 끝없이 반복됐습니다. Redis에 재시도 횟수를 기록해 3번까지만 다시 시도하고, 그래도 안 되면 주문을 실패로 처리했습니다. [해결 과정 읽기](https://ddong-kka.tistory.com/27)
 
-<br>
-
-## 기술
-
-<table>
-<tr><td nowrap><b>백엔드</b></td><td>Java, Spring Boot, Spring AI, Spring Security, JPA, QueryDSL</td></tr>
-<tr><td nowrap><b>데이터베이스</b></td><td>MySQL, MariaDB, PostgreSQL, Redis</td></tr>
-<tr><td nowrap><b>메시징</b></td><td>Kafka, RabbitMQ</td></tr>
-<tr><td nowrap><b>인프라</b></td><td>AWS (EC2, CloudFront, CodeDeploy), Nginx, Docker, GitHub Actions</td></tr>
-</table>
-
-## 학력과 자격
+## Education & Certifications
 
 <table>
 <tr><td nowrap>2025.03 - 2026.02</td><td>영남이공대학교 소프트웨어콘텐츠학과 (4년제) 졸업</td></tr>
@@ -115,7 +127,7 @@
 <img src="./game.gif" width="100%" alt="GitHub 기여 그래프로 만든 슈팅 게임" />
 
 <details>
-<summary>알고리즘 티어와 키우는 동물들</summary>
+<summary>solved.ac 티어와 키우는 동물들</summary>
 <br>
 <div align="center">
 
