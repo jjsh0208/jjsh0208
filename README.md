@@ -5,24 +5,26 @@
 기능을 만드는 일만큼 서비스를 안정적으로 운영하는 일에도 관심이 많습니다.<br>
 문제가 생기면 로그와 수치부터 확인하고, 해결한 과정은 [블로그](https://ddong-kka.tistory.com/)에 정리하고 있습니다.
 
+`Java` `Spring Boot` `Spring AI` `JPA` `MySQL` `Redis` `Kafka` `Docker` `AWS` `GitHub Actions`
+
 ## What I Do
 
 <table>
 <tr>
 <td width="48"><img src="./assets/icon-chatbot.svg" width="48" height="48" alt="" /></td>
-<td><b>AI 챗봇의 백엔드를 개발하고 운영합니다</b><br>AI 응답이 가끔 실패하던 원인을 네트워크 패킷까지 살펴 찾아냈고, timeout을 5.6%에서 0%로 줄였습니다.</td>
+<td><b>AI 챗봇의 백엔드를 개발하고 운영합니다</b> <code>팜톡톡</code><br>AI 응답이 가끔 실패하던 원인을 네트워크 패킷까지 살펴 찾아냈고, timeout을 5.6%에서 0%로 줄였습니다.</td>
 </tr>
 <tr>
 <td width="48"><img src="./assets/icon-server.svg" width="48" height="48" alt="" /></td>
-<td><b>서버를 구축하고 배포를 자동화합니다</b><br>AWS 운영 환경을 혼자 구축하고, main 브랜치에 병합하면 서비스 중단 없이 새 버전이 배포되도록 했습니다.</td>
+<td><b>서버를 구축하고 배포를 자동화합니다</b> <code>팜톡톡</code><br>AWS 운영 환경을 혼자 구축하고, main 브랜치에 병합하면 서비스 중단 없이 새 버전이 배포되도록 했습니다.</td>
 </tr>
 <tr>
 <td width="48"><img src="./assets/icon-speed.svg" width="48" height="48" alt="" /></td>
-<td><b>불필요하게 반복되는 작업을 줄입니다</b><br>공연마다 반복하던 DB 조회와 Redis 저장을 한 번으로 묶어, 리뷰 10만 건 집계를 3.8초에서 0.2초로 줄였습니다.</td>
+<td><b>불필요하게 반복되는 작업을 줄입니다</b> <code>TakenSeat</code><br>공연마다 반복하던 DB 조회와 Redis 저장을 한 번으로 묶어, 리뷰 10만 건 집계를 3.8초에서 0.2초로 줄였습니다.</td>
 </tr>
 <tr>
 <td width="48"><img src="./assets/icon-stock.svg" width="48" height="48" alt="" /></td>
-<td><b>특정 상품에 몰린 부하를 분리합니다</b><br>상품 ID를 기준으로 처리 큐를 3개로 나눴습니다. 한 상품에 주문이 몰렸을 때 다른 상품의 처리 지연이 234ms에서 7ms로 줄었습니다.</td>
+<td><b>특정 상품에 몰린 부하를 분리합니다</b> <code>DeliverySquad 10</code><br>상품 ID를 기준으로 처리 큐를 3개로 나눴습니다. 한 상품에 주문이 몰렸을 때 다른 상품의 처리 지연이 234ms에서 7ms로 줄었습니다.</td>
 </tr>
 </table>
 
@@ -98,20 +100,32 @@
   이벤트 상품에 주문이 몰리면 다른 상품의 구매까지 느려졌습니다. 상품 ID를 기준으로 큐를 나누고 Redis 분산 락을 적용해, 한 상품에 몰린 부하를 격리했습니다. [격리 과정 읽기](https://ddong-kka.tistory.com/83)
 
 - **재고 초과 판매 0건** (10,000건 부하 테스트 기준)<br>
-  분산 락이 풀리는 시점과 DB 커밋 시점이 어긋나면 재고보다 많이 팔릴 수 있었습니다. Facade 패턴으로 둘의 생명주기를 분리해 막았습니다.
+  분산 락이 풀리는 시점과 DB 커밋 시점이 어긋나면 재고보다 많이 팔릴 수 있었습니다. Facade 패턴을 적용해 DB 커밋이 끝난 뒤에 락이 풀리도록 바꿨습니다.
 
 - **무한 재시도 방지**<br>
   배송 담당자가 없으면 배송 생성 요청이 끝없이 반복됐습니다. Redis에 재시도 횟수를 기록해 3번까지만 다시 시도하고, 그래도 안 되면 주문을 실패로 처리했습니다. [해결 과정 읽기](https://ddong-kka.tistory.com/27)
 
-## Education & Certifications
+## Education
 
-<table>
-<tr><td nowrap>2025.03 - 2026.02</td><td>영남이공대학교 소프트웨어콘텐츠학과 (4년제) 졸업</td></tr>
-<tr><td nowrap>2022.03 - 2025.02</td><td>영남이공대학교 소프트웨어콘텐츠계열 졸업</td></tr>
-<tr><td nowrap>2025.02 - 2025.05</td><td>내일배움캠프 AI를 활용한 백엔드 아키텍처 심화 과정</td></tr>
-<tr><td nowrap>2024.04 - 2024.07</td><td>Codyssey X Daegu 2기</td></tr>
-<tr><td nowrap><b>자격증</b></td><td>정보처리기사 (2025.12), 리눅스마스터 2급 (2024.03), SQLD (2023.10)</td></tr>
-</table>
+- **영남이공대학교 소프트웨어콘텐츠학과**<br>
+  전공심화과정 (학사학위)<br>
+  2025.03 - 2026.02 졸업 &nbsp;`GPA 4.06 / 4.5`
+
+- **영남이공대학교 소프트웨어콘텐츠계열**<br>
+  전문학사<br>
+  2022.03 - 2025.02 졸업 &nbsp;`GPA 4.28 / 4.5`
+
+- **내일배움캠프 AI를 활용한 백엔드 아키텍처 심화 과정**<br>
+  2025.02 - 2025.05
+
+- **Codyssey X Daegu 2기**<br>
+  2024.04 - 2024.07
+
+## Certifications
+
+- **정보처리기사** (2025.12)
+- **리눅스마스터 2급** (2024.03)
+- **SQLD** (2023.10)
 
 <br>
 
